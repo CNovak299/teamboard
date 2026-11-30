@@ -6,6 +6,7 @@
   "scripts": {
     "build": "echo \"no build specified\"",
     "lint": "echo \"no lint specified\"",
+    "start": "node src/index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -19,5 +20,8 @@
   "bugs": {
     "url": "https://github.com/CNovak299/teamboard/issues"
   },
-  "homepage": "https://github.com/CNovak299/teamboard#readme"
+  "homepage": "https://github.com/CNovak299/teamboard#readme",
+  "dependencies": {
+    "typescript": "^7.0.2"
+  }
 }
