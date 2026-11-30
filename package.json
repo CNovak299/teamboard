@@ -1,0 +1,21 @@
+{
+  "name": "teamboard",
+  "version": "1.0.0",
+  "description": "TeamBoard ist ein leicht verständliches Ticketsystem für Teams. Aufgaben werden als Tickets erfasst und können einer Person zugewiesen, im Status aktualisiert und mit anderen Tickets verknüpft werden. So ist erkennbar, was zu tun ist, wer es bearbeitet und ob die Arbeit auf Rückmeldung oder eine andere Aufgabe wartet.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CNovak299/teamboard.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/CNovak299/teamboard/issues"
+  },
+  "homepage": "https://github.com/CNovak299/teamboard#readme"
+}
