@@ -8,7 +8,7 @@ TeamBoard ist ein leicht verständliches Ticketsystem für Teams. Aufgaben werde
 
 Teammitglieder können Tickets ansehen, erstellen und bearbeiten. Bearbeiter werden aus einer gepflegten Liste von Teammitgliedern ausgewählt. Die Spezifikation sieht keine unterschiedlichen Rollen oder Zugriffsrechte vor.
 
-## 3. Ticketdaten 1230
+## 3. Ticketdaten
 
 | Feld         | Beschreibung                                                                        |
 | ------------ | ----------------------------------------------------------------------------------- |
