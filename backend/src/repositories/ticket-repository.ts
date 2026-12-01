@@ -1,16 +1,7 @@
 import { Ticket } from "../models/tickets";
+import { Repository } from "./repository";
 
-export class TicketRepository {
-  private tickets: Ticket[] = [];
-
-  add(ticket: Ticket) {
-    this.tickets.push(ticket);
-  }
-
-  findById(id: string): Ticket | undefined {
-    return this.tickets.find((t) => t.id === id);
-  }
-}
+export class TicketRepository extends Repository<Ticket> {}
 
 const test = new TicketRepository();
 test.add({
