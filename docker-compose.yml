@@ -1,0 +1,15 @@
+services:
+  backend:
+    build: ./backend
+    depends_on:
+      - mongo
+    environment:
+      MONGO_URL: mongodb://mongo:27017/teamboard
+
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
