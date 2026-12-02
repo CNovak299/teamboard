@@ -15,4 +15,10 @@ export class TicketService {
 
     return ticket;
   }
+  assign(id: string, assignee: string): Ticket | undefined {
+    const ticket = this.repository.findById(id);
+    if (!ticket) return undefined;
+    ticket.assignee = assignee;
+    return ticket;
+  }
 }

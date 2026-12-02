@@ -1,31 +1,62 @@
-import { countByStatus, Tickets } from "./data/sample-tickets";
-import { TicketRepository } from "./repositories/ticket-repository";
-import { Repository } from "./repositories/repository";
+import express from "express";
 import { TicketService } from "./services/ticket-service";
+import { TicketRepository } from "./repositories/ticket-repository";
 
-console.log("TeamBoard backend starting...");
-console.log(countByStatus(Tickets));
+const app = express();
+app.use(express.json());
 
-const repo = new TicketRepository();
-repo.add({
-  id: "t1",
-  title: "Ticket 1",
-  description: "Erstes Ticket im System",
-  assignee: "Max",
-  status: "To Do",
-});
-
-console.log(repo.findById("t1"));
-console.log(repo.findById("t1"));
+interface Ticket {
+  id: string;
+  title: string;
+  description: string;
+  assignee: string;
+  status: "To Do" | "In Progress" | "Done";
+}
 
 const repository = new TicketRepository();
-Tickets.forEach((ticket) => repository.add(ticket));
-
 const service = new TicketService(repository);
-const ticketId = "1";
 
-console.log("Start:", repository.findById(ticketId)?.status);
-service.moveToNextStatus(ticketId);
-console.log("1 Aufruf:", repository.findById(ticketId)?.status);
-service.moveToNextStatus(ticketId);
-console.log("2 Aufruf:", repository.findById(ticketId)?.status);
+app.get("/tickets", (req, res) => {
+  res.status(200).json(repository.getAll());
+});
+
+app.get("/tickets/:id", (req, res) => {
+  const ticket = repository.findById(req.params.id);
+  if (!ticket) {
+    return res.status(404).json({ error: "Ticket not found" });
+  }
+  res.status(200).json(ticket);
+});
+
+app.post("/tickets", (req, res) => {
+  const { title, description, assignee } = req.body;
+  if (!title) {
+    return res.status(400).json({ error: "Title is required" });
+  }
+  const ticket = {
+    id: `t-${Date.now()}`,
+    title,
+    description: description ?? "",
+    assignee: assignee ?? "",
+    status: "To Do" as const,
+  };
+  repository.add(ticket);
+  res.status(201).json(ticket);
+});
+
+app.patch("/tickets/:id/assignee", (req, res) => {
+  const { assignee } = req.body;
+  if (!assignee) {
+    return res.status(400).json({ error: "Assignee is required" });
+  }
+  const ticket = service.assign(req.params.id, assignee);
+  if (!ticket) {
+    return res.status(404).json({ error: "Ticket not found" });
+  }
+  res.status(200).json(ticket);
+});
+
+const port = Number(process.env.PORT || 3001);
+app.listen(port, () => {
+  console.log(`Server is running on port ${port}`);
+});
