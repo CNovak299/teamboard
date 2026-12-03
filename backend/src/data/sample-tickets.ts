@@ -1,6 +1,6 @@
 import { Ticket } from "../models/tickets";
 
-export const Tickets: Ticket[] = [
+export const sampleTickets: Ticket[] = [
   {
     id: "1",
     title: "Fix login bug",
@@ -24,11 +24,13 @@ export const Tickets: Ticket[] = [
   },
 ];
 
-export function countByStatus(tickets: Ticket[]): Record<Ticket["status"], number> {
+export function countByStatus(
+  tickets: Ticket[],
+): Record<Ticket["status"], number> {
   const counts: Record<Ticket["status"], number> = {
     "To Do": 0,
     "In Progress": 0,
-    "Done": 0,
+    Done: 0,
   };
 
   for (const ticket of tickets) {

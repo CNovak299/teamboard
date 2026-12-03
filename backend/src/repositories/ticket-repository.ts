@@ -1,22 +1,34 @@
+import { Collection, MongoClient } from "mongodb";
 import { Ticket } from "../models/tickets";
 import { Repository } from "./repository";
 
-export class TicketRepository extends Repository<Ticket> {}
+export class TicketRepository {
+  private collection: Collection<Ticket> | undefined;
 
-const test = new TicketRepository();
-test.add({
-  id: "t1",
-  title: "Ticket 1",
-  description: "Erstes Ticket im System",
-  assignee: "Max",
-  status: "To Do",
-});
+  async connect(mongoUrl: string): Promise<void> {
+    const client = new MongoClient(mongoUrl);
+    await client.connect();
+    this.collection = client.db().collection<Ticket>("tickets");
+    console.log("Connected to MongoDB");
+  }
 
-const test2 = new TicketRepository();
-test2.add({
-  id: "t2",
-  title: "Ticket 2",
-  description: "Zweites Ticket im System",
-  assignee: "Anna",
-  status: "In Progress",
-});
+  async add(ticket: Ticket): Promise<void> {
+    await this.collection!.insertOne(ticket);
+  }
+
+  async findById(id: string): Promise<Ticket | null> {
+    return this.collection!.findOne({ id }, { projection: { _id: 0 } });
+  }
+
+  async findAll(): Promise<Ticket[]> {
+    return this.collection!.find({}, { projection: { _id: 0 } }).toArray();
+  }
+
+  async update(ticket: Ticket): Promise<void> {
+    await this.collection!.updateOne({ id: ticket.id }, { $set: ticket });
+  }
+
+  async count(): Promise<number> {
+    return this.collection!.countDocuments();
+  }
+}
